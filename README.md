@@ -10,7 +10,4 @@ Upon running the file, it will begin to have Mario run through our 20 generated 
 
 ### Reproducing Experiments
 
-We also created `TestEvalScript.java` which the data of running 100 different generated levels. You can run this file to run through 100 different generated levels and will print out completion rate, average jumps per level, and the average enemy density. This file also will save this data in `eval_log.txt` which can be found under `root/results`.
-
-**This script makes the level genreation start at a specific seed so that it runs the same 100 levels every time for consistent data tracking.**
-
+We also created `TestEvalScript.java` which the data of running our 20 different generated levels. You can run this file to run through the levels levels and will print out completion rate, average jumps per level, and the average enemy density. This file also will save this data in `eval_log.txt` which can be found under `root/results`.
