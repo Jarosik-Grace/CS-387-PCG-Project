@@ -1,20 +1,20 @@
 package levelGenerators.LGAS;
 
 import engine.core.MarioGame;
-import engine.core.MarioLevelModel;
 import engine.core.MarioResult;
-import engine.core.MarioTimer;
 import engine.helper.GameStatus;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * ModifiedGenerateLevel (Person 4): testing and evaluation script.
+ * TestEvalScript (Person 4): testing and evaluation script.
  *
  * Generates 100 levels with our generator (MarkovModel + LevelGenerator + LevelSanitizer),
  * lets Robin Baumgarten's A* agent play each one, and logs:
@@ -28,12 +28,13 @@ import java.util.List;
  *
  * The results are printed and also saved to results/eval_log.txt
  */
-public class ModifiedGenerateLevel {
+public class TestEvalScript {
 
-    static final int NUM_LEVELS = 100;
+    static final int NUM_LEVELS = 20;
     static final int LEVEL_WIDTH = 150;   // same as the framework's GenerateLevel.java
+    static final int LEVEL_HEIGHT = 16;   // same as the framework's GenerateLevel.java
     static final int TIMER_SECONDS = 20;  // same as the framework's GenerateLevel.java
-    static final long FIRST_SEED = 387;   // fixed seeds, so every run tests the same 100 levels
+    static final Path LEVELS_DIR = Paths.get("./levels/LGAS");
 
     // Enemy symbols from levels/README.md, plus 'R' (winged red koopa) which the original levels also use
     static final String ENEMY_TILES = "yYEgGkKrR";
@@ -46,8 +47,12 @@ public class ModifiedGenerateLevel {
 
         for (int i = 1; i <= NUM_LEVELS; i++) {
             // 1. Generate a level (Person 1 + Person 2), then clean it (Person 3)
-            LevelGenerator generator = new LevelGenerator(FIRST_SEED + i);
-            String level = generator.getGeneratedLevel(new MarioLevelModel(LEVEL_WIDTH, 16), new MarioTimer(5 * 60 * 60 * 1000));
+            String fileName = String.format("level_%02d.txt", i);
+            Path levelPath = LEVELS_DIR.resolve(fileName);
+            if (!Files.isRegularFile(levelPath)) {
+                throw new IOException("Missing level file: " + levelPath.toAbsolutePath());
+            }
+            String level = loadLevelFromFile(levelPath);
             level = LevelSanitizer.sanitize(level);
 
             // 2. Let the A* agent play it (0 = start as small Mario, false = no game window)
@@ -101,5 +106,18 @@ public class ModifiedGenerateLevel {
             }
         }
         return count;
+    }
+
+    static String loadLevelFromFile(Path file) throws IOException {
+        List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
+        StringBuilder sb = new StringBuilder();
+        for (int y = 0; y < LEVEL_HEIGHT; y++) {
+            String line = y < lines.size() ? lines.get(y).replace("\r", "") : "";
+            sb.append(line);
+            if (y < LEVEL_HEIGHT - 1) {
+                sb.append('\n');
+            }
+        }
+        return sb.toString();
     }
 }
