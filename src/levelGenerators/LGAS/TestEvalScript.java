@@ -24,7 +24,7 @@ import java.util.List;
  *
  * Run from the main project folder:
  *   javac -d build $(find src -name "*.java")
- *   java -cp build levelGenerators.LGAS.ModifiedGenerateLevel
+ *   java -cp build levelGenerators.LGAS.TestEvalScript
  *
  * The results are printed and also saved to results/eval_log.txt
  */
@@ -57,7 +57,7 @@ public class TestEvalScript {
 
             // 2. Let the A* agent play it (0 = start as small Mario, false = no game window)
             MarioGame game = new MarioGame();
-            MarioResult result = game.runGame(new agents.robinBaumgarten.Agent(), level, TIMER_SECONDS, 0, false);
+            MarioResult result = game.runGame(new agents.robinBaumgarten.Agent(), level, TIMER_SECONDS, 0, true);
 
             // 3. Record the three numbers
             boolean finished = result.getGameStatus() == GameStatus.WIN;
