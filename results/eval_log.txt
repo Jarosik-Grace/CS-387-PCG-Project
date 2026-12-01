@@ -1,0 +1,24 @@
+Level 1: WIN, jumps = 11, enemy density = 0.093
+Level 2: WIN, jumps = 14, enemy density = 0.147
+Level 3: WIN, jumps = 13, enemy density = 0.073
+Level 4: WIN, jumps = 11, enemy density = 0.067
+Level 5: WIN, jumps = 13, enemy density = 0.100
+Level 6: WIN, jumps = 15, enemy density = 0.087
+Level 7: WIN, jumps = 13, enemy density = 0.013
+Level 8: WIN, jumps = 15, enemy density = 0.093
+Level 9: LOSE, jumps = 6, enemy density = 0.067
+Level 10: WIN, jumps = 12, enemy density = 0.073
+Level 11: WIN, jumps = 13, enemy density = 0.093
+Level 12: WIN, jumps = 13, enemy density = 0.120
+Level 13: LOSE, jumps = 2, enemy density = 0.040
+Level 14: WIN, jumps = 12, enemy density = 0.133
+Level 15: WIN, jumps = 13, enemy density = 0.093
+Level 16: LOSE, jumps = 8, enemy density = 0.087
+Level 17: WIN, jumps = 13, enemy density = 0.107
+Level 18: WIN, jumps = 14, enemy density = 0.073
+Level 19: LOSE, jumps = 8, enemy density = 0.087
+Level 20: LOSE, jumps = 7, enemy density = 0.113
+
+Completion rate: 15/20 = 75.0%
+Average jumps per level: 11.3
+Average enemy density: 0.088 enemies per column
