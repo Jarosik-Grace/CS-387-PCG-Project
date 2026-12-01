@@ -77,7 +77,7 @@ public class TestEvalScript {
             log.add(line);
         }
 
-        // Averages over all 100 levels
+        // Averages over all 20 levels
         log.add("");
         log.add("Completion rate: " + completed + "/" + NUM_LEVELS + " = "
                 + String.format("%.1f", 100.0 * completed / NUM_LEVELS) + "%");

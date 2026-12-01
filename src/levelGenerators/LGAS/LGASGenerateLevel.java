@@ -17,6 +17,7 @@ public class LGASGenerateLevel {
     private static final int LEVEL_WIDTH = 150;
     private static final int LEVEL_HEIGHT = 16;
     private static final int LEVELS = 20;
+    private static final int FIRST_SEED = 001;
     private static final Path OUTPUT_DIR = Paths.get("./levels/LGAS/");
 
     public static void printResults(MarioResult result) {
@@ -37,9 +38,9 @@ public class LGASGenerateLevel {
 
     public static void generateLevels(MarioLevelGenerator generator, int count, int width, int height, Path outputDir) throws IOException {
         Files.createDirectories(outputDir);
-        MarioLevelModel model = new MarioLevelModel(width, height);
 
         for (int i = 1; i <= count; i++) {
+            MarioLevelModel model = new MarioLevelModel(width, height);
             String levelString = generator.getGeneratedLevel(model, new MarioTimer(5 * 60 * 60 * 1000));
             String formattedLevel = normalizeToRows(levelString, width, height);
 
@@ -89,11 +90,7 @@ public class LGASGenerateLevel {
 
 
     public static void main(String[] args) throws IOException {
-        MarioLevelGenerator generator = new levelGenerators.LGAS.LevelGenerator();
-//        String level = generator.getGeneratedLevel(new MarioLevelModel(150, 16), new MarioTimer(5 * 60 * 60 * 1000));
-//        MarioGame game = new MarioGame();
-//        printResults(game.runGame(new agents.robinBaumgarten.Agent(), level, 20, 0, true));
-//        MarioLevelGenerator generator = new LevelGenerator();
+        MarioLevelGenerator generator = new levelGenerators.LGAS.LevelGenerator(FIRST_SEED);
 
         generateLevels(generator, LEVELS, LEVEL_WIDTH, LEVEL_HEIGHT, OUTPUT_DIR);
         System.out.println("Saved " + LEVELS + " levels to " + OUTPUT_DIR.toAbsolutePath());

@@ -45,6 +45,7 @@ public class MarkovModel {
         if (levelFiles.isEmpty()) {
             throw new IOException("No .txt level files found in: " + directory.toAbsolutePath());
         }
+        Collections.sort(levelFiles);
 
         for (Path file : levelFiles) {
             String[] columns = parseLevelColumns(file);
